@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wall-E Trader v1</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; }
+    .out { margin-top: 20px; font-size: 1.1rem; font-weight: 700; }
+    .note { margin-top: 10px; color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Wall-E Trader v1 Simülasyonu</h1>
+  <div class="card">
+    <label>Başlangıç Sermayesi (USD) <input id="init" type="number" value="250" /></label>
+    <label>Aylık Ekleme (USD) <input id="monthly" type="number" value="150" /></label>
+    <label>Yıllık Getiri (%) <input id="rate" type="number" step="0.5" value="7" /></label>
+    <label>Vade (Yıl) <input id="years" type="number" value="10" /></label>
+    <div class="out" id="result"></div>
+    <div class="note">Hedef dağılım: %80 endeks / %20 şirket.</div>
+  </div>
+  <script>
+    const els = ["init", "monthly", "rate", "years"].map(id => document.getElementById(id));
+    function calc() {
+      const [p, m, r, y] = els.map(e => Number(e.value) || 0);
+      const rm = r / 100 / 12, n = y * 12;
+      const total = rm > 0 ? p * Math.pow(1 + rm, n) + m * ((Math.pow(1 + rm, n) - 1) / rm) : p + m * n;
+      document.getElementById("result").textContent = `Tahmini Bitiş: $${total.toFixed(2)}`;
+    }
+    els.forEach(e => e.addEventListener("input", calc));
+    calc();
+  </script>
+</body>
+</html>
