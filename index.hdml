@@ -17,7 +17,7 @@
   <h1>Wall-E Trader v1 Simülasyonu</h1> 
   <div class="card">
     <label>Başlangıç Sermayesi (USD) <input id="init" type="number" value="250" /></label>
-    <label>Aylık Ekleme (USD) <input id="monthly" type="number" value="150" /></label>
+    <label>Aylık Ekleme (USD) <input id="monthly" type="number" value="100" /></label>
     <label>Yıllık Getiri (%) <input id="rate" type="number" step="0.5" value="7" /></label>
     <label>Vade (Yıl) <input id="years" type="number" value="10" /></label>
     <div class="out" id="result"></div>
