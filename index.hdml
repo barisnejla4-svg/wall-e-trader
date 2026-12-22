@@ -24,7 +24,7 @@
     <div class="note">Hedef dağılım: %80 endeks / %20 şirket.</div>
   </div>
   <script>
-    const els = ["init", "monthly", "rate", "years"].map(id => document.getElementById(id));
+    const els = ["init", "monthly", "rate", "years"].map(id => document.getElementById(id));const els = ["init", "monthly", "rate", "years", "target"].map(id => document.getElementById(id));
     function calc() {
       const [p, m, r, y] = els.map(e => Number(e.value) || 0);
       const rm = r / 100 / 12, n = y * 12;
