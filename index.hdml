@@ -24,13 +24,13 @@
     <div class="note">Hedef dağılım: %80 endeks / %20 şirket.</div>
   </div>
   <script>
-    const els = ["init", "monthly", "rate", "years"].map(id => document.getElementById(id));const els = ["init", "monthly", "rate", "years", "target"].map(id => document.getElementById(id));
-    function calc() {
-      const [p, m, r, y] = els.map(e => Number(e.value) || 0);
+const els = ["init", "monthly", "rate", "years", "target"].map(id => document.getElementById(id));
+   const [p, m, r, y, target] = els.map(e => Number(e.value) || 0); 
       const rm = r / 100 / 12, n = y * 12;
       const total = rm > 0 ? p * Math.pow(1 + rm, n) + m * ((Math.pow(1 + rm, n) - 1) / rm) : p + m * n;
       document.getElementById("result").textContent = `Tahmini Bitiş: $${total.toFixed(2)}`;
-    }
+    const status = total >= target ? "Hedefe ulaşıldı" : "Hedefe ulaşılmadı";
+    document.getElementById("result").textContent = 'Tahmini Bitiş: $${total.toFixed(2)} (${status});`
     els.forEach(e => e.addEventListener("input", calc));
     calc();
   </script>
