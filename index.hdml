@@ -19,7 +19,7 @@
     <label>Başlangıç Sermayesi (USD) <input id="init" type="number" value="250" /></label>
     <label>Aylık Ekleme (USD) <input id="monthly" type="number" value="100" /></label>
     <label>Yıllık Getiri (%) <input id="rate" type="number" step="0.5" value="7" /></label>
-    <label>Vade (Yıl) <input id="years" type="number" value="10" /></label>
+    <label>Vade (Yıl) <input id="years" type="number" value="10" /></label><label>Hedef Kâr (USD) <input id="target" type="number" value="15000" /></label>
     <div class="out" id="result"></div>
     <div class="note">Hedef dağılım: %80 endeks / %20 şirket.</div>
   </div>
